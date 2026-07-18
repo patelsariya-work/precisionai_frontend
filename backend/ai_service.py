@@ -3,16 +3,32 @@ import json
 import uuid
 from openai import AsyncOpenAI
 from models import (
-    AnalysisRequest, AnalysisResponse, PatientResponse,
-    TreatmentRecommendation, DrugInteraction, ExplainabilityFactor,
-    ClinicalEvidence, RiskAssessment
+    AnalysisRequest,
+    AnalysisResponse,
+    PatientResponse,
+    TreatmentRecommendation,
+    DrugInteraction,
+    ExplainabilityFactor,
+    ClinicalEvidence,
+    RiskAssessment,
 )
 from datetime import datetime
 from dotenv import load_dotenv
 
 load_dotenv()
 
-client = AsyncOpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+# Initialize client safely
+api_key = os.getenv("OPENAI_API_KEY")
+MODEL_NAME = "gpt-4o"
+
+if not api_key or api_key == "sk-your-key-here":
+    client = None
+    print("Warning: OPENAI_API_KEY is missing. Live AI analysis will fail.")
+else:
+    base_url = "https://api.groq.com/openai/v1" if api_key.startswith("gsk_") else "https://api.openai.com/v1"
+    if api_key.startswith("gsk_"):
+        MODEL_NAME = "llama3-70b-8192"
+    client = AsyncOpenAI(api_key=api_key, base_url=base_url)
 
 
 SYSTEM_PROMPT = """You are PrecisionAI, an advanced clinical decision support system specializing in 
@@ -68,7 +84,7 @@ ANALYSIS_SCHEMA = {
         "hepatic_risk": "float 0-100",
         "drug_interaction_risk": "float 0-100",
         "genomic_risk": "float 0-100",
-        "contributing_factors": ["list of strings"]
+        "contributing_factors": ["list of strings"],
     },
     "recommendations": [
         {
@@ -82,7 +98,7 @@ ANALYSIS_SCHEMA = {
             "confidence_score": "float 0-1",
             "evidence_level": "A|B|C|D",
             "genomic_basis": "string or null",
-            "monitoring_parameters": ["list of strings"]
+            "monitoring_parameters": ["list of strings"],
         }
     ],
     "drug_interactions": [
@@ -92,7 +108,7 @@ ANALYSIS_SCHEMA = {
             "severity": "minor|moderate|major|contraindicated",
             "mechanism": "string",
             "clinical_effect": "string",
-            "recommendation": "string"
+            "recommendation": "string",
         }
     ],
     "explainability": [
@@ -100,7 +116,7 @@ ANALYSIS_SCHEMA = {
             "factor": "string",
             "weight": "float 0-1",
             "direction": "positive|negative|neutral",
-            "explanation": "string"
+            "explanation": "string",
         }
     ],
     "clinical_evidence": [
@@ -110,12 +126,12 @@ ANALYSIS_SCHEMA = {
             "year": "integer",
             "evidence_type": "RCT|Meta-analysis|Cohort|Case-control|Expert Opinion",
             "finding": "string",
-            "relevance": "string"
+            "relevance": "string",
         }
     ],
     "ai_summary": "comprehensive paragraph summary",
     "next_steps": ["list of actionable next steps"],
-    "follow_up_timeline": "string describing follow-up schedule"
+    "follow_up_timeline": "string describing follow-up schedule",
 }
 
 
@@ -140,14 +156,14 @@ Ensure:
 """
 
     response = await client.chat.completions.create(
-        model="gpt-4o",
+        model=MODEL_NAME,
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": user_message}
+            {"role": "user", "content": user_message},
         ],
         temperature=0.2,
         response_format={"type": "json_object"},
-        max_tokens=4000
+        max_tokens=4000,
     )
 
     return json.loads(response.choices[0].message.content)
@@ -174,14 +190,17 @@ If no significant interactions exist, return an empty array [].
 """
 
     response = await client.chat.completions.create(
-        model="gpt-4o",
+        model=MODEL_NAME,
         messages=[
-            {"role": "system", "content": "You are a clinical pharmacologist specializing in drug interaction analysis. Return only valid JSON."},
-            {"role": "user", "content": prompt}
+            {
+                "role": "system",
+                "content": "You are a clinical pharmacologist specializing in drug interaction analysis. Return only valid JSON.",
+            },
+            {"role": "user", "content": prompt},
         ],
         temperature=0.1,
         response_format={"type": "json_object"},
-        max_tokens=1500
+        max_tokens=1500,
     )
 
     result = json.loads(response.choices[0].message.content)
@@ -198,7 +217,7 @@ def build_analysis_response(analysis_data: dict, patient_id: str) -> AnalysisRes
         hepatic_risk=risk_data.get("hepatic_risk", 20),
         drug_interaction_risk=risk_data.get("drug_interaction_risk", 25),
         genomic_risk=risk_data.get("genomic_risk", 30),
-        contributing_factors=risk_data.get("contributing_factors", [])
+        contributing_factors=risk_data.get("contributing_factors", []),
     )
 
     recommendations = [
@@ -207,18 +226,15 @@ def build_analysis_response(analysis_data: dict, patient_id: str) -> AnalysisRes
     ]
 
     drug_interactions = [
-        DrugInteraction(**di)
-        for di in analysis_data.get("drug_interactions", [])
+        DrugInteraction(**di) for di in analysis_data.get("drug_interactions", [])
     ]
 
     explainability = [
-        ExplainabilityFactor(**ef)
-        for ef in analysis_data.get("explainability", [])
+        ExplainabilityFactor(**ef) for ef in analysis_data.get("explainability", [])
     ]
 
     clinical_evidence = [
-        ClinicalEvidence(**ce)
-        for ce in analysis_data.get("clinical_evidence", [])
+        ClinicalEvidence(**ce) for ce in analysis_data.get("clinical_evidence", [])
     ]
 
     return AnalysisResponse(
@@ -232,5 +248,5 @@ def build_analysis_response(analysis_data: dict, patient_id: str) -> AnalysisRes
         ai_summary=analysis_data.get("ai_summary", ""),
         next_steps=analysis_data.get("next_steps", []),
         follow_up_timeline=analysis_data.get("follow_up_timeline", ""),
-        created_at=datetime.utcnow()
+        created_at=datetime.utcnow(),
     )

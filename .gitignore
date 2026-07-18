@@ -26,3 +26,6 @@ Thumbs.db
 node_modules/
 .next/
 out/
+
+# Custom Exclusions
+VIDEO_SCRIPT.md

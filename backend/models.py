@@ -2,8 +2,8 @@ from pydantic import BaseModel, Field
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 
-
 # ─── Biomarker Models ────────────────────────────────────────────────────────
+
 
 class Biomarker(BaseModel):
     name: str
@@ -23,6 +23,7 @@ class BiomarkerPanel(BaseModel):
 
 # ─── Genomic Models ──────────────────────────────────────────────────────────
 
+
 class GenomicVariant(BaseModel):
     gene: str
     variant: str
@@ -40,6 +41,7 @@ class GenomicProfile(BaseModel):
 
 
 # ─── Patient Models ───────────────────────────────────────────────────────────
+
 
 class PatientCreate(BaseModel):
     name: str
@@ -69,6 +71,7 @@ class PatientResponse(PatientCreate):
 
 
 # ─── Analysis Models ──────────────────────────────────────────────────────────
+
 
 class AnalysisRequest(BaseModel):
     patient_id: str
@@ -142,6 +145,7 @@ class AnalysisResponse(BaseModel):
 
 
 # ─── Dashboard Models ─────────────────────────────────────────────────────────
+
 
 class DashboardStats(BaseModel):
     total_patients: int

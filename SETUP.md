@@ -1,4 +1,5 @@
-# ⚡ PrecisionAI — Quick Setup Guide
+# PrecisionAI — Quick Setup Guide
+
 ## Get running in 10 minutes
 
 ---
@@ -29,9 +30,11 @@ uvicorn main:app --reload --port 8000
 Visit http://localhost:8000/docs to see all API endpoints.
 
 Seed demo patients:
+
 ```
 POST http://localhost:8000/seed-demo
 ```
+
 (Use browser or Postman)
 
 ---
@@ -70,7 +73,7 @@ Visit http://localhost:3000
 
 ---
 
-## ⚠️ No OpenAI Key? Run Without It
+## No OpenAI Key? Run Without It
 
 The frontend works fully with mock data — no API key needed for demo.
 The demo patient (Rajesh Kumar) has pre-loaded analysis results.
@@ -78,7 +81,7 @@ Backend is optional for the prototype demo.
 
 ---
 
-## 🎥 Recording the Demo
+## Recording the Demo
 
 1. Open OBS Studio or Loom
 2. Set to capture entire screen at 1920×1080
@@ -88,7 +91,7 @@ Backend is optional for the prototype demo.
 
 ---
 
-## 📦 Files Included
+## Files Included
 
 ```
 precisionai/

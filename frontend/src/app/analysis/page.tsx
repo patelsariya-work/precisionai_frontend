@@ -239,6 +239,169 @@ const MOCK_ANALYSIS = {
   follow_up_timeline: '4 weeks for metabolic and safety labs; 3 months for full review; 6 months for HbA1c target reassessment'
 }
 
+// ─── Mock AI Response — Priya Sharma (Oncology) ───────────────────────────────
+const MOCK_ANALYSIS_PRIYA = {
+  risk_assessment: {
+    overall_score: 81,
+    risk_level: 'critical',
+    cardiovascular_risk: 34,
+    renal_risk: 22,
+    hepatic_risk: 41,
+    drug_interaction_risk: 55,
+    genomic_risk: 94,
+    contributing_factors: [
+      'BRCA1 c.5266dupC — Pathogenic frameshift, PARP inhibitor candidate',
+      'PIK3CA H1047R — Activating mutation driving PI3K/mTOR pathway',
+      'TP53 R248W — Loss of tumor suppression, aggressive phenotype',
+      'CA 15-3: 42.5 U/mL — Elevated breast cancer biomarker (ref <30)',
+      'TSH 6.8 mIU/L — Undertreated hypothyroidism increasing cancer fatigue',
+      'Hemoglobin 10.8 g/dL — Chemotherapy-related anemia',
+      'WBC 3.2 × 10³/μL — Myelosuppression risk'
+    ]
+  },
+  recommendations: [
+    {
+      priority: 1,
+      drug_name: 'Olaparib (Lynparza)',
+      drug_class: 'PARP Inhibitor',
+      dosage: '300mg',
+      frequency: 'Twice daily (oral)',
+      duration: 'Until disease progression or unacceptable toxicity',
+      rationale: 'BRCA1 c.5266dupC pathogenic frameshift creates homologous recombination deficiency (HRD). PARP inhibition in BRCA1-deficient cells is synthetically lethal — cancer cells cannot repair DNA double-strand breaks via either pathway and undergo apoptosis. The OlympiAD trial demonstrated significant PFS benefit (7.0 vs 4.2 months) in BRCA1/2-mutated HER2-negative breast cancer.',
+      confidence_score: 0.96,
+      evidence_level: 'A',
+      genomic_basis: 'BRCA1 c.5266dupC (5382insC) — Pathogenic frameshift, ClinVar VCV000017661. Synthetic lethality with PARP inhibition confirmed in multiple Phase III trials.',
+      monitoring_parameters: ['CBC every 4 weeks (myelosuppression)', 'Creatinine and LFTs monthly', 'Nausea and fatigue assessment', 'CA 15-3 and CEA tumor markers every 8 weeks']
+    },
+    {
+      priority: 2,
+      drug_name: 'Alpelisib (Piqray)',
+      drug_class: 'PI3K-alpha Inhibitor',
+      dosage: '300mg',
+      frequency: 'Once daily with food',
+      duration: 'Continued with fulvestrant until progression',
+      rationale: 'PIK3CA H1047R is an activating hotspot mutation in the PI3K catalytic subunit, constitutively activating the PI3K/AKT/mTOR oncogenic pathway. The SOLAR-1 trial demonstrated that alpelisib + fulvestrant significantly improved PFS (11.0 vs 5.7 months) in PIK3CA-mutated HR+/HER2- breast cancer. Requires blood glucose monitoring due to hyperglycemia risk.',
+      confidence_score: 0.89,
+      evidence_level: 'A',
+      genomic_basis: 'PIK3CA H1047R — OncoKB Level 1 actionable mutation. SOLAR-1 Phase III trial supports alpelisib combination.',
+      monitoring_parameters: ['Fasting blood glucose and HbA1c weekly (first 2 months)', 'Rash assessment (dermatological monitoring)', 'Liver enzymes monthly', 'CA 15-3 response assessment every 8 weeks']
+    },
+    {
+      priority: 3,
+      drug_name: 'Levothyroxine Dose Optimization',
+      drug_class: 'Thyroid Hormone Replacement',
+      dosage: 'Increase to 100mcg (from 75mcg)',
+      frequency: 'Once daily on empty stomach',
+      duration: 'Ongoing — reassess TSH at 6 weeks',
+      rationale: 'TSH 6.8 mIU/L indicates undertreated hypothyroidism (target TSH 0.5-2.0 mIU/L for breast cancer patients). Elevated TSH contributes to fatigue, cognitive impairment, and may influence cancer progression. Dose increase is indicated. Avoid calcium supplementation within 4 hours of levothyroxine (already on Calcium 500mg + Vit D3).',
+      confidence_score: 0.93,
+      evidence_level: 'B',
+      genomic_basis: null,
+      monitoring_parameters: ['TSH and free T4 at 6 weeks post dose change', 'Heart rate and palpitation assessment', 'Calcium supplement timing counselling (4h separation from levothyroxine)']
+    },
+    {
+      priority: 4,
+      drug_name: 'G-CSF (Filgrastim / Pegfilgrastim)',
+      drug_class: 'Colony-Stimulating Factor',
+      dosage: 'Pegfilgrastim 6mg SC (single dose per chemotherapy cycle)',
+      frequency: 'Once per chemotherapy cycle (24h post-chemo)',
+      duration: 'Throughout active chemotherapy',
+      rationale: 'WBC 3.2 × 10³/μL and platelets 128 × 10³/μL indicate active myelosuppression from current therapy. G-CSF prophylaxis reduces febrile neutropenia risk significantly. KEYNOTE-522 trial protocol included G-CSF support during pembrolizumab + chemotherapy regimens for TNBC.',
+      confidence_score: 0.84,
+      evidence_level: 'A',
+      genomic_basis: null,
+      monitoring_parameters: ['CBC with differential every 1-2 weeks during chemotherapy', 'Bone pain assessment (G-CSF side effect)', 'Temperature monitoring (febrile neutropenia threshold: >38.3°C)', 'Platelet count for bleeding risk']
+    }
+  ],
+  drug_interactions: [
+    {
+      drug_a: 'Olaparib 300mg',
+      drug_b: 'Alpelisib 300mg',
+      severity: 'moderate',
+      mechanism: 'Additive myelosuppression risk — both agents can suppress bone marrow function independently. No direct pharmacokinetic interaction identified.',
+      clinical_effect: 'Combined use may increase risk of severe neutropenia and thrombocytopenia. Close CBC monitoring is mandatory.',
+      recommendation: 'Combination is acceptable in oncology setting under specialist supervision. Monitor CBC every 4 weeks. Consider dose reduction if Grade 3-4 neutropenia develops (ANC <1.0 × 10³/μL).'
+    },
+    {
+      drug_a: 'Levothyroxine 100mcg',
+      drug_b: 'Calcium 500mg + Vit D3',
+      severity: 'moderate',
+      mechanism: 'Calcium chelates levothyroxine in the GI tract, reducing oral bioavailability by up to 40%. Must be separated by at least 4 hours.',
+      clinical_effect: 'If taken simultaneously, levothyroxine absorption is significantly impaired, contributing to inadequate thyroid control (TSH 6.8 mIU/L in this patient).',
+      recommendation: 'Counsel patient: Take levothyroxine on empty stomach at 7AM. Take calcium supplement with evening meal. Mandatory 4-hour separation. Recheck TSH in 6 weeks to confirm correction.'
+    },
+    {
+      drug_a: 'Alpelisib 300mg',
+      drug_b: 'Letrozole 2.5mg',
+      severity: 'minor',
+      mechanism: 'Alpelisib is metabolized by CYP3A4; letrozole has minimal CYP3A4 inhibitory activity. No significant PK interaction documented.',
+      clinical_effect: 'Combination used in PIK3CA-mutated HR+/HER2- breast cancer (SOLAR-1 protocol included fulvestrant, but letrozole is an acceptable aromatase inhibitor backbone).',
+      recommendation: 'Continue combination. Monitor for hyperglycemia (alpelisib specific), rash, and GI side effects. Routine aromatase inhibitor monitoring applies for letrozole (bone density, arthralgia).'
+    }
+  ],
+  explainability: [
+    { factor: 'BRCA1 c.5266dupC (Pathogenic Frameshift)', weight: 0.35, direction: 'negative', explanation: 'Most actionable genomic finding. Homologous recombination deficiency from BRCA1 loss creates synthetic lethality with PARP inhibition — directly drives Olaparib as the highest-priority recommendation with Level A evidence.' },
+    { factor: 'PIK3CA H1047R (Activating Mutation)', weight: 0.25, direction: 'negative', explanation: 'Second highest impact. Constitutively activates PI3K/AKT/mTOR oncogenic pathway. OncoKB Level 1 actionable — drives alpelisib recommendation from the SOLAR-1 trial.' },
+    { factor: 'CA 15-3: 42.5 U/mL (Elevated Tumor Marker)', weight: 0.14, direction: 'negative', explanation: 'CA 15-3 is a breast cancer-associated glycoprotein. Elevation 42% above upper reference confirms active disease and drives urgency of treatment optimization.' },
+    { factor: 'TSH 6.8 mIU/L (Undertreated Hypothyroidism)', weight: 0.12, direction: 'negative', explanation: 'Overtly hypothyroid despite levothyroxine 75mcg — likely due to calcium/levothyroxine interaction. Correcting thyroid function reduces fatigue and supports overall cancer treatment tolerance.' },
+    { factor: 'TP53 R248W (Gain-of-Function Mutation)', weight: 0.09, direction: 'negative', explanation: 'TP53 R248W is a hotspot gain-of-function mutation, not merely a tumor suppressor loss. Associated with more aggressive phenotype and potential chemotherapy resistance. Informs risk stratification.' },
+    { factor: 'WBC 3.2 + Platelets 128 (Myelosuppression)', weight: 0.05, direction: 'negative', explanation: 'Active bone marrow suppression from current therapy. Drives G-CSF prophylaxis recommendation and constrains dosing of additional myelosuppressive agents.' },
+  ],
+  clinical_evidence: [
+    { study_name: 'OlympiAD Trial', publication: 'New England Journal of Medicine', year: 2017, evidence_type: 'RCT', finding: 'Olaparib monotherapy significantly improved PFS (7.0 vs 4.2 months, HR 0.58, p<0.001) vs standard chemotherapy in BRCA1/2-mutated HER2-negative metastatic breast cancer. Response rate 59.9% vs 28.8%.', relevance: 'Directly supports Olaparib as first-line PARP inhibitor based on BRCA1 c.5266dupC pathogenic frameshift in this patient' },
+    { study_name: 'SOLAR-1 Trial', publication: 'New England Journal of Medicine', year: 2019, evidence_type: 'RCT', finding: 'Alpelisib + fulvestrant improved PFS to 11.0 months vs 5.7 months (HR 0.65, p<0.001) in PIK3CA-mutated HR+/HER2- breast cancer after progression on endocrine therapy.', relevance: 'Directly supports alpelisib combination based on PIK3CA H1047R activating mutation (OncoKB Level 1)' },
+    { study_name: 'KEYNOTE-522 Trial', publication: 'New England Journal of Medicine', year: 2020, evidence_type: 'RCT', finding: 'Pembrolizumab + chemotherapy achieved pathological complete response rate of 64.8% vs 51.2% in early-stage TNBC. Event-free survival benefit maintained at 36-month follow-up.', relevance: 'Reference for immunotherapy consideration — Priya has moderate TMB (8.7 mut/Mb); pembrolizumab eligibility should be evaluated if TP53 status indicates TNBC component' },
+    { study_name: 'ClinVar BRCA1 5382insC Entry', publication: 'NCBI ClinVar Database', year: 2023, evidence_type: 'Genomic Database', finding: 'c.5266dupC (5382insC) classified as Pathogenic across 47 clinical lab submissions. Associated with significantly elevated lifetime risk: Breast cancer 72%, Ovarian cancer 44%. CPIC/ACMG criteria: PVS1 + PS1 + PM2.', relevance: 'Validates pathogenicity classification of BRCA1 variant in this patient — confirms PARP inhibitor eligibility' },
+  ],
+  ai_summary: 'Priya Sharma presents with a critical genomic risk profile driven by three co-occurring pathogenic mutations that represent distinct, actionable therapeutic targets. The BRCA1 c.5266dupC frameshift is the most impactful finding — this pathogenic mutation creates homologous recombination deficiency, making Olaparib (a PARP inhibitor) synthetically lethal to her cancer cells. This is a Level A, trial-validated, guideline-supported recommendation from the OlympiAD trial. Simultaneously, the PIK3CA H1047R activating mutation constitutively drives the PI3K/AKT/mTOR oncogenic pathway — alpelisib combined with fulvestrant targets this directly, supported by the SOLAR-1 trial (PFS 11.0 vs 5.7 months). The TP53 R248W gain-of-function variant indicates a more aggressive phenotype requiring close disease monitoring. Critically, her TSH of 6.8 mIU/L reveals undertreated hypothyroidism — most likely from calcium supplement interference with levothyroxine absorption, a correctable drug interaction. Optimizing thyroid function will improve fatigue, cognitive function, and overall treatment tolerance. The myelosuppression markers (WBC 3.2, Platelets 128) warrant G-CSF prophylaxis during active chemotherapy. This case demonstrates precision oncology: three distinct genomic findings each map to specific, evidence-based targeted therapies.',
+  next_steps: [
+    'Immediate: Oncology referral for Olaparib initiation — confirm BRCA1 germline vs somatic status for family counselling',
+    'Immediate: Correct levothyroxine/calcium interaction — separate doses by 4+ hours; increase dose to 100mcg',
+    'Week 1: Baseline fasting glucose before alpelisib initiation (hyperglycemia monitoring protocol)',
+    'Week 2: Genetic counselling referral — BRCA1 pathogenic variant has family implications (50% first-degree relative inheritance risk)',
+    'Week 4: Recheck TSH + free T4 to confirm thyroid correction; CBC for myelosuppression status',
+    'Month 2: CA 15-3 and CEA tumor marker response assessment; imaging review',
+    'Ongoing: Multidisciplinary oncology board review every 8 weeks; psychological support referral for BRCA1 diagnosis'
+  ],
+  follow_up_timeline: '6 weeks for thyroid function recheck; 8 weeks for tumor marker response (CA 15-3, CEA); 12 weeks for full oncology restaging with imaging'
+}
+
+// ─── Per-patient default analysis parameters ──────────────────────────────────
+const PATIENT_DEFAULTS: Record<string, { complaint: string; context: string }> = {
+  'PAT-DEMO001': {
+    complaint: 'Poorly controlled diabetes with chest pain and declining kidney function — review and optimize medication regimen',
+    context: 'Patient has been on clopidogrel since 2021 post-PCI. Recent pharmacogenomic testing shows CYP2C19 *2/*2 poor metabolizer status. Concerned about antiplatelet therapy adequacy.'
+  },
+  'PAT-DEMO002': {
+    complaint: 'Breast cancer treatment optimization — review targeted therapy options based on genomic profiling results',
+    context: 'Patient newly diagnosed with BRCA1 c.5266dupC pathogenic frameshift and PIK3CA H1047R mutation. Currently on Letrozole 2.5mg. Recent genomic panel (NGS) completed. Fatigue worsening — TSH elevated. Requesting comprehensive treatment plan incorporating pharmacogenomics.'
+  }
+}
+
+// ─── Per-patient MOCK analysis map ───────────────────────────────────────────
+const PATIENT_ANALYSIS: Record<string, any> = {
+  'PAT-DEMO001': MOCK_ANALYSIS,
+  'PAT-DEMO002': MOCK_ANALYSIS_PRIYA
+}
+
+// ─── Per-patient loading messages ────────────────────────────────────────────
+const PATIENT_LOADING_MESSAGES: Record<string, string[]> = {
+  'PAT-DEMO001': [
+    'Processing genomic variants (CYP2C19 *2/*2, SLCO1B1, APOE ε4)...',
+    'Cross-referencing CPIC pharmacogenomics guidelines (Level A)...',
+    'Calculating cardiovascular and renal risk dimensions...',
+    'Generating antiplatelet and glycemic treatment recommendations...',
+    'Building CYP2C19-aware drug interaction explainability framework...'
+  ],
+  'PAT-DEMO002': [
+    'Processing genomic variants (BRCA1 c.5266dupC, PIK3CA H1047R, TP53 R248W)...',
+    'Cross-referencing ClinVar pathogenicity classifications and OncoKB Level 1 evidence...',
+    'Calculating genomic and oncological risk dimensions...',
+    'Generating PARP inhibitor and PI3K pathway targeted therapy recommendations...',
+    'Building BRCA1 synthetic lethality explainability framework...'
+  ]
+}
+
 // ─── Sub Components ───────────────────────────────────────────────────────────
 
 const severityColor: Record<string, string> = {
@@ -329,12 +492,22 @@ function DataSourceBadge({ source, compact = false }: { source: keyof typeof DAT
 export default function AnalysisPage() {
   const [step, setStep] = useState<'input' | 'loading' | 'results'>('input')
   const [selectedPatientId, setSelectedPatientId] = useState('PAT-DEMO001')
-  const [complaint, setComplaint] = useState('Poorly controlled diabetes with chest pain and declining kidney function — review and optimize medication regimen')
-  const [context, setContext] = useState('Patient has been on clopidogrel since 2021 post-PCI. Recent pharmacogenomic testing shows CYP2C19 *2/*2 poor metabolizer status.')
+  const [complaint, setComplaint] = useState(PATIENT_DEFAULTS['PAT-DEMO001'].complaint)
+  const [context, setContext] = useState(PATIENT_DEFAULTS['PAT-DEMO001'].context)
   const [activeTab, setActiveTab] = useState('recommendations')
-  const [analysis] = useState(MOCK_ANALYSIS)
 
   const DEMO_PATIENT = DEMO_PATIENTS[selectedPatientId]
+  const analysis = PATIENT_ANALYSIS[selectedPatientId]
+  const loadingMessages = PATIENT_LOADING_MESSAGES[selectedPatientId]
+
+  // Reset complaint/context and go back to input when patient changes
+  const handlePatientSelect = (patientId: string) => {
+    setSelectedPatientId(patientId)
+    setComplaint(PATIENT_DEFAULTS[patientId].complaint)
+    setContext(PATIENT_DEFAULTS[patientId].context)
+    setStep('input')
+    setActiveTab('recommendations')
+  }
 
   const runAnalysis = async () => {
     setStep('loading')
@@ -356,7 +529,7 @@ export default function AnalysisPage() {
     doc.text(lines, 20, 70)
     doc.setFontSize(12)
     doc.text('Top Recommendations:', 20, 115)
-    analysis.recommendations.forEach((r, i) => {
+    analysis.recommendations.forEach((r: any, i: number) => {
       doc.setFontSize(10)
       doc.text(`${i + 1}. ${r.drug_name} ${r.dosage} ${r.frequency} — Evidence Level ${r.evidence_level}`, 20, 125 + (i * 12))
     })
@@ -385,7 +558,7 @@ export default function AnalysisPage() {
       {/* Input Form */}
       {step === 'input' && (
         <div className="space-y-4">
-          {/* FDA Black Box Warning Banner */}
+          {/* FDA Black Box Warning Banner — Rajesh: CYP2C19/Clopidogrel */}
           {selectedPatientId === 'PAT-DEMO001' && (
             <div className="glass-card p-4 border-2 border-accent-red/40 bg-accent-red/5">
               <div className="flex items-start gap-3">
@@ -406,6 +579,29 @@ export default function AnalysisPage() {
               </div>
             </div>
           )}
+          {/* BRCA1 Pathogenicity Alert — Priya */}
+          {selectedPatientId === 'PAT-DEMO002' && (
+            <div className="glass-card p-4 border-2 border-accent-purple/40 bg-accent-purple/5">
+              <div className="flex items-start gap-3">
+                <div className="w-8 h-8 rounded-lg bg-accent-purple/20 flex items-center justify-center flex-shrink-0">
+                  <Dna className="w-4 h-4 text-accent-purple" />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1">
+                    <p className="text-sm font-bold text-accent-purple">🧬 ClinVar Pathogenic Variant — BRCA1 c.5266dupC (5382insC)</p>
+                    <DataSourceBadge source="clinvar" compact />
+                  </div>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    BRCA1 c.5266dupC is classified <strong>Pathogenic</strong> across 47 clinical submissions (ClinVar VCV000017661). Associated with 72% lifetime breast cancer risk and 44% ovarian cancer risk. PARP inhibitor eligibility confirmed — Olaparib (Lynparza) has FDA approval for BRCA1/2-mutated HER2-negative breast cancer (OlympiAD trial).
+                  </p>
+                  <p className="text-[10px] text-slate-500 mt-2 flex items-center gap-1">
+                    <Database className="w-3 h-3" />
+                    Source: NCBI ClinVar — https://www.ncbi.nlm.nih.gov/clinvar/variation/17661/
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
 
           {/* Patient Selector */}
           <div className="glass-card p-4">
@@ -414,7 +610,7 @@ export default function AnalysisPage() {
               <div className="flex gap-2 flex-1">
                 {Object.values(DEMO_PATIENTS).map((p: any) => (
                   <button key={p.patient_id}
-                    onClick={() => setSelectedPatientId(p.patient_id)}
+                    onClick={() => handlePatientSelect(p.patient_id)}
                     className={`flex-1 flex items-center gap-3 p-3 rounded-lg border transition-all ${
                       selectedPatientId === p.patient_id
                         ? 'border-teal-500/50 bg-teal-500/10'
@@ -547,9 +743,9 @@ export default function AnalysisPage() {
             <Brain className="w-8 h-8 text-teal-400 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
           </div>
           <div className="text-center space-y-2">
-            <p className="text-lg font-bold text-white">Context AI™ Analyzing...</p>
+            <p className="text-lg font-bold text-white">Context AI™ Analyzing {DEMO_PATIENT.name}...</p>
             <div className="space-y-1 text-sm text-slate-400">
-              {['Processing genomic variants (CYP2C19, SLCO1B1, APOE)...', 'Cross-referencing clinical databases and pharmacogenomic guidelines...', 'Calculating multi-dimensional risk scores...', 'Generating personalized treatment recommendations...', 'Building explainability framework...'].map((msg, i) => (
+              {loadingMessages.map((msg, i) => (
                 <p key={i} className="animate-pulse">{msg}</p>
               ))}
             </div>
@@ -634,7 +830,7 @@ export default function AnalysisPage() {
                     <DataSourceBadge source="pharmgkb" compact />
                   </div>
                 </div>
-                {analysis.recommendations.map((rec, i) => (
+                {analysis.recommendations.map((rec: any, i: number) => (
                   <RecommendationCard key={i} rec={rec} index={i} />
                 ))}
               </div>
@@ -643,7 +839,7 @@ export default function AnalysisPage() {
             {/* Drug Interactions */}
             {activeTab === 'interactions' && (
               <div className="space-y-3">
-                {analysis.drug_interactions.map((di, i) => (
+                {analysis.drug_interactions.map((di: any, i: number) => (
                   <div key={i} className={`glass-card p-4 border ${severityColor[di.severity]}`}>
                     <div className="flex items-center gap-3 mb-3">
                       <AlertTriangle className="w-4 h-4 flex-shrink-0" />
@@ -673,7 +869,7 @@ export default function AnalysisPage() {
                     <Brain className="w-4 h-4 text-teal-400" /> AI Decision Factors
                   </h3>
                   <div className="space-y-4">
-                    {analysis.explainability.map((ef, i) => (
+                    {analysis.explainability.map((ef: any, i: number) => (
                       <div key={i}>
                         <div className="flex items-center justify-between mb-1">
                           <div className="flex items-center gap-2">
@@ -705,7 +901,7 @@ export default function AnalysisPage() {
             {/* Clinical Evidence */}
             {activeTab === 'evidence' && (
               <div className="space-y-3">
-                {analysis.clinical_evidence.map((ce, i) => (
+                {analysis.clinical_evidence.map((ce: any, i: number) => (
                   <div key={i} className="glass-card p-4">
                     <div className="flex items-start gap-3">
                       <BookOpen className="w-4 h-4 text-teal-400 flex-shrink-0 mt-0.5" />
@@ -734,7 +930,7 @@ export default function AnalysisPage() {
                   <Clock className="w-4 h-4 text-teal-400" /> Recommended Action Plan
                 </h3>
                 <div className="space-y-3 mb-6">
-                  {analysis.next_steps.map((step, i) => (
+                  {analysis.next_steps.map((step: any, i: number) => (
                     <div key={i} className="flex items-start gap-3">
                       <div className="w-6 h-6 rounded-full bg-teal-500/20 text-teal-400 text-xs font-bold flex items-center justify-center flex-shrink-0">{i + 1}</div>
                       <p className="text-sm text-slate-300 pt-0.5">{step}</p>
