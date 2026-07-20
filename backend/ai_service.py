@@ -25,7 +25,11 @@ if not api_key or api_key == "sk-your-key-here":
     client = None
     print("Warning: OPENAI_API_KEY is missing. Live AI analysis will fail.")
 else:
-    base_url = "https://api.groq.com/openai/v1" if api_key.startswith("gsk_") else "https://api.openai.com/v1"
+    base_url = (
+        "https://api.groq.com/openai/v1"
+        if api_key.startswith("gsk_")
+        else "https://api.openai.com/v1"
+    )
     if api_key.startswith("gsk_"):
         MODEL_NAME = "llama3-70b-8192"
     client = AsyncOpenAI(api_key=api_key, base_url=base_url)

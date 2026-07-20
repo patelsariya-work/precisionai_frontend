@@ -27,7 +27,9 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Allow all origins for local development to prevent port mismatch issues
+    allow_origins=[
+        "*"
+    ],  # Allow all origins for local development to prevent port mismatch issues
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -210,25 +212,37 @@ async def run_analysis(request: AnalysisRequest, db: Session = Depends(get_db)):
 
     try:
         # Check if OpenAI key exists
-        if not os.getenv("OPENAI_API_KEY") or os.getenv("OPENAI_API_KEY") == "sk-your-key-here":
-            print("No valid OpenAI key found. Falling back to pre-computed mock analysis from database.")
+        if (
+            not os.getenv("OPENAI_API_KEY")
+            or os.getenv("OPENAI_API_KEY") == "sk-your-key-here"
+        ):
+            print(
+                "No valid OpenAI key found. Falling back to pre-computed mock analysis from database."
+            )
             # Fetch the latest analysis from DB for this patient
-            db_analysis = db.query(AnalysisDB).filter(AnalysisDB.patient_id == request.patient_id).order_by(AnalysisDB.created_at.desc()).first()
+            db_analysis = (
+                db.query(AnalysisDB)
+                .filter(AnalysisDB.patient_id == request.patient_id)
+                .order_by(AnalysisDB.created_at.desc())
+                .first()
+            )
             if not db_analysis:
-                raise Exception("No mock analysis found in database. Run seed_data.py first.")
-                
+                raise Exception(
+                    "No mock analysis found in database. Run seed_data.py first."
+                )
+
             return {
                 "analysis_id": db_analysis.analysis_id,
                 "patient_id": db_analysis.patient_id,
                 "risk_assessment": {
                     "overall_score": db_analysis.risk_score,
-                    "risk_level": db_analysis.risk_level
+                    "risk_level": db_analysis.risk_level,
                 },
                 "recommendations": db_analysis.recommendations,
                 "drug_interactions": db_analysis.drug_interactions,
                 "explainability": db_analysis.explainability,
                 "clinical_evidence": db_analysis.clinical_evidence,
-                "ai_summary": db_analysis.ai_reasoning
+                "ai_summary": db_analysis.ai_reasoning,
             }
 
         # Otherwise run live AI
